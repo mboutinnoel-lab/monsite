@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BriceBenoitboutin - Inspirations</title>
+  <link rel="stylesheet" href="inspirations.css">
+</head>
+<body>
+
+  <!-- CANVAS pour les bulles AÉRO -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- MENU FLOTTANT EN HAUT -->
+  <header class="top-menu">
+    <div class="menu-left">
+      <span class="menu-title">BriceBenoitboutin</span>
+    </div>
+    <nav class="menu-right">
+      <a href="zfr Brice.html">Accueil</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="themes.html">Thèmes</a>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="carousel-container">
+
+    <!-- Flèches -->
+    <button class="arrow left" id="prev">❮</button>
+    <button class="arrow right" id="next">❯</button>
+
+    <!-- Slides -->
+    <div class="carousel">
+
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+        <img src="squeezie.png" alt="Image 1">
+        <div class="text">
+          <h2>Squeezie</h2>
+          <p>
+            Son inspiration la plus évidente est certainement Lucas Auchard, aka Squeezie, tout simplement par l'impact unique qu'il a eu sur le Youtube français.
+            <br><br>Nous retrouvons dans les vidéos de Brice l'esprit des débuts du squeezos (comme l'appellent ses proches).
+            Squeezie a bien fait de conclure ses éditions du GP Explorer (fameuse course de F4) en 2025 : Brice, suivant son entraînement intensif sur <i>The Crew Motofest</i>, l'aurait à coup sûr dépassé.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+        <div class="text">
+          <h2>DavidLafargePokemon</h2>
+          <p>
+            David Lafarge, ou "DavidLafargePokemon", aura connu une ascension fulgurante suivie d'une chute fracassante. Néanmoins, il aura été un véritable pionnier de l'ouverture de boosters Pokémon
+            en France, ce qui lui vaut la place qu'il occupe sur cette liste.
+            <br><br> Son lien avec Brice est évident : toute une face du génie bricien découle directement de cette tradition du booster Pokémon. Espérons seulement qu'il ne finira pas comme lui...
+          </p>
+        </div>
+        <img src="david.JPG" alt="Image 2">
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+        <img src="gotaga.jpg" alt="Image 3">
+        <div class="text">
+          <h2>Gotaga</h2>
+          <p>
+            Corentin "Gotaga" Houssein est certainement le youtuber à la carrière e-sport FPS la plus importante en France.
+            Le "French Monster" a marqué en profondeur la culture call of dutienne, fortnitenienne et valorantienne.
+            <br><br>Gotaga aura sans doute joué son rôle dans la formation de Brice. On retrouve dans son génie tactique l'empreinte du GOAT de Call of.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section class="slide">
+        <div class="text">
+          <h2>Michou</h2>
+          <p>
+            Michou, de son vrai nom Miguel Mattioli, a commencé sur YouTube avec du contenu <i>Fortnite</i>. Il s'est par la suite grandement diversifié, notamment
+            par son passage à Danse avec les Stars puis l'animation de Danse avec les Stars d'Internet.
+            <br><br>Nous retrouvons l'énergie juvénile de Michou dans Brice (probablement parce que Brice est, lui, encore vraiment un enfant).
+          </p>
+        </div>
+        <img src="michou.png" alt="Image 4">
+      </section>
+
+    </div>
+  </div>
+
+  <!-- JS pour le carrousel -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+
+    function showSlide(i) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      slides[i].classList.add('active');
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    });
+  </script>
+
+  <!-- JS des bulles AÉRO -->
+  <script>
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    let bubbles = [];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 25; i++) {
+      bubbles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 40 + 10,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5,
+        color: `hsla(${Math.random() * 60 + 180}, 100%, 70%, 0.25)`
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      bubbles.forEach(b => {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = b.color;
+        ctx.fill();
+        b.x += b.dx;
+        b.y += b.dy;
+
+        // rebonds sur les bords
+        if (b.x < -b.r) b.x = w + b.r;
+        if (b.x > w + b.r) b.x = -b.r;
+        if (b.y < -b.r) b.y = h + b.r;
+        if (b.y > h + b.r) b.y = -b.r;
+      });
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+  </script>
+
+</body>
+</html>

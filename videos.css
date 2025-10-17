@@ -1,0 +1,209 @@
+/* Général */
+body {
+  margin: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  color: white;
+  background-color: #0f0f0f;
+  scroll-behavior: smooth;
+}
+
+/* === SECTION 1 : Introduction grise === */
+.intro-section {
+  height: 100vh;
+  background-image: url("banner.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.intro-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.intro-content p {
+  font-size: 1.2rem;
+}
+
+/* === SECTION 2 : Style YouTube === */
+.youtube-section {
+  background-color: #0f0f0f;
+  min-height: 100vh;
+}
+
+/* Grille des vidéos */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding: 40px;
+  justify-items: center;
+}
+
+/* Carte vidéo */
+.video-card {
+  width: 100%;
+  max-width: 360px;
+  background-color: #181818;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.3);
+}
+
+.thumbnail {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-info {
+  padding: 12px;
+}
+
+.video-title {
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.video-desc {
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Modale vidéo */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  max-width: 80%;
+  width: 800px;
+}
+
+#video-frame {
+  width: 100%;
+  height: 450px;
+  display: block;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.close:hover {
+  transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  #video-frame {
+    height: 240px;
+  }
+}
+
+/* === MENU FLOTTANT HAUT DE PAGE (corrigé) === */
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #000;
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  z-index: 2000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  box-sizing: border-box;
+}
+
+.menu-left .menu-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+}
+
+.menu-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  max-width: 60%;
+}
+
+.menu-right a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.menu-right a:hover {
+  color: #b700ff;
+  transform: scale(1.08);
+}
+
+/* Décale le contenu principal */
+body {
+  padding-top: 70px;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* === Version responsive === */
+@media (max-width: 700px) {
+  .top-menu {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  .menu-left {
+    margin-bottom: 6px;
+  }
+
+  .menu-right {
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-right a {
+    font-size: 15px;
+  }
+}

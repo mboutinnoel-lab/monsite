@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BriceBenoitboutin - Accueil</title>
+  <link rel="stylesheet" href="zfr Brice.css">
+</head>
+<body>
+  <!-- Titre -->
+  <h1 class="rainbow-title">BriceBenoitboutin</h1>
+
+  <!-- Texte descriptif -->
+  <div class="texte-boite">
+    "Je m'appelle Brice." – BriceBenoitboutin <br><br>
+    BriceBenoitboutin, anciennement et mieux connu sous le pseudonyme de zfr Brice, est un jeune youtubeur français.
+    Actif sur la plateforme depuis 2025, il propose un contenu varié, mêlant shorts et vidéos de quelques minutes. Il y joue à <I>Fortnite</I>, propose des edits d'animés japonais ou des mèmes.
+    Son contenu phare est sans aucun doute le déballage de cartes Pokémon.
+    <br><br>La rubrique "Vidéos" vous mènera vers une vidéothèque non exhaustive. La rubrique "Inspirations" couvre quatre grandes figures ayant
+    inspiré Brice. Enfin, la rubrique "Thème" offre un aperçu des oeuvres culturelles à la base du contenu bricien.
+
+  </div>
+
+  <!-- Menu cliquable -->
+  <div class="menu-center">
+    <a href="videos.html" class="menu-button red">Vidéos</a>
+    <a href="inspirations.html" class="menu-button blue">Inspirations</a>
+    <a href="themes.html" class="menu-button green">Thèmes</a>
+  </div>
+
+  <!-- Textes flottants -->
+  <div class="floating-text" style="top:10%; left:20%;">On push en no build</div>
+  <div class="floating-text" style="top:50%; left:70%;">Les morts dans demon slayer</div>
+  <div class="floating-text" style="top:30%; left:40%;">Mortis sous frozen</div>
+  <div class="floating-text" style="top:70%; left:10%;">Je part pour une semaine</div>
+  <div class="floating-text" style="top:20%; left:80%;">Les chiteur</div>
+  <div class="floating-text" style="top:80%; left:50%;">Je teste la nouvele saison fortnite</div>
+  <div class="floating-text" style="top:60%; left:60%;">Mon nivezu apres 1 mois de jeu</div>
+  <div class="floating-text" style="top:90%; left:30%;">Gta 5 vs gta6</div>
+
+  <!-- Audio en arrière-plan -->
+  <audio id="mymusic" autoplay loop>
+    <source src="chug jug.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bouton flottant Play/Pause -->
+  <button id="music-btn">⏸️</button>
+
+  <script>
+    const music = document.getElementById('mymusic');
+    const btn = document.getElementById('music-btn');
+
+    btn.addEventListener('click', () => {
+      if (music.paused) {
+        music.play();
+        btn.textContent = '⏸️';
+      } else {
+        music.pause();
+        btn.textContent = '▶️';
+      }
+    });
+  </script>
+
+<!-- Bouton YouTube en bas à gauche -->
+<a class="yt-button" href="https://www.youtube.com/@BriceBenoitboutin" target="_blank" rel="noopener noreferrer">
+  <span class="yt-icon">
+    <!-- Icône YouTube -->
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23.5 6.2c-.3-1.2-1.2-2.1-2.4-2.4C19 3.3 12 3.3 12 3.3s-7 0-9.1.5C1.7 4 0.8 4.9.5 6.2 0 8.3 0 12 0 12s0 3.7.5 5.8c.3 1.2 1.2 2.1 2.4 2.4 2.1.6 9.1.6 9.1.6s7 0 9.1-.6c1.2-.3 2.1-1.2 2.4-2.4.5-2.1.5-5.8.5-5.8s0-3.7-.5-5.8z"/>
+      <path d="M9.8 16.1V7.9l6.8 4.1-6.8 4.1z" fill="black"/>
+    </svg>
+  </span>
+</a>
+
+
+</body>
+
+<!-- MENU FLOTTANT EN HAUT -->
+<header class="top-menu">
+  <div class="menu-left">
+    <span class="menu-title">BriceBenoitboutin</span>
+  </div>
+  <nav class="menu-right">
+    <a href="videos.html">Vidéos</a>
+    <a href="inspirations.html">Inspirations</a>
+    <a href="themes.html">Thèmes</a>
+  </nav>
+</header>
+
+
+</html>

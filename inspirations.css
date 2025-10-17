@@ -1,0 +1,213 @@
+/* ===== STYLE GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: 'Fira Code', monospace;
+  background-color: #90e0ff;
+  color: #6ce73b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== CONTENEUR DU CARROUSEL ===== */
+.carousel-container {
+  position: relative;
+  width: 90%;
+  max-width: 1000px;
+  height: 500px;
+  overflow: hidden;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== SLIDES ===== */
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 60px;
+  box-sizing: border-box;
+  transition: opacity 1s ease-in-out;
+}
+
+/* Slide visible */
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Image */
+.slide img {
+  width: 45%;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Texte */
+.text {
+  width: 50%;
+}
+
+.text h2 {
+  font-size: 2em;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 8px;
+}
+
+.text p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* ===== FLÈCHES ===== */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6ce73b(255, 0, 0);
+  border: none;
+  font-size: 1em;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.3s;
+}
+
+.arrow.left {
+  left: 10px;
+}
+
+.arrow.right {
+  right: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .slide {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 30px;
+  }
+
+  .slide img {
+    width: 80%;
+  }
+
+  .text {
+    width: 100%;
+  }
+
+  .arrow {
+    font-size: 2em;
+  }
+}
+
+/* === MENU FLOTTANT HAUT DE PAGE (corrigé) === */
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #000;
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  z-index: 2000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  box-sizing: border-box;
+}
+
+.menu-left .menu-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+}
+
+.menu-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  max-width: 60%;
+}
+
+.menu-right a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.menu-right a:hover {
+  color: #6ce73b;
+  transform: scale(1.08);
+}
+
+/* Décale le contenu principal */
+body {
+  padding-top: 70px;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* === Version responsive === */
+@media (max-width: 700px) {
+  .top-menu {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  .menu-left {
+    margin-bottom: 6px;
+  }
+
+  .menu-right {
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-right a {
+    font-size: 15px;
+  }
+}
+
+#bgCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}

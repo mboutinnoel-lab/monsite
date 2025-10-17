@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>BriceBenoitboutin - Vidéos</title>
+  <link rel="stylesheet" href="videos.css">
+</head>
+<body>
+
+  <!-- === SECTION 1 : Page d’accueil grise === -->
+  <section class="intro-section">
+    <div class="intro-content">
+      <h1>Vidéothèque de BriceBenoitboutin</h1>
+      <p>Faites défiler pour obtenir un aperçu non exhaustif des oeuvres les plus importantes de la filmographie bricienne.<br>
+    Vous y trouverez du <I>Brawl Stars</I>, du <I>Fortnite</I>, un edit, de l'ouverture de boosters... bref, que du fun !</p>
+    </div>
+  </section>
+
+  <!-- === SECTION 2 : Style YouTube === -->
+  <section class="youtube-section">
+
+  <!-- Grille des vidéos -->
+  <main class="video-grid">
+    <div class="video-card" data-video="https://www.youtube.com/embed/-S-SzkUtUf8">
+      <img src="arrete.jpg" alt="Vidéo 1" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">J'arrête un peu youtube</h3>
+        <p class="video-desc">Une fenêtre émouvante sur les backstages du youtube game.</p>
+      </div>
+    </div>
+
+    <div class="video-card" data-video="https://www.youtube.com/embed/8SZsFy2GoGM">
+      <img src="fornite.png" alt="Vidéo 2" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">Je teste la nouvele saison fornite</h3>
+        <p class="video-desc">Il teste la nouvelle saison Fortnite !</p>
+      </div>
+    </div>
+
+    <div class="video-card" data-video="https://www.youtube.com/embed/plBxP7kqk_I">
+      <img src="booster.png" alt="Vidéo 3" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">Overture de deux boosters du japon</h3>
+        <p class="video-desc">Vous ne devinerez jamais ce qui va se passer...</p>
+      </div>
+    </div>
+
+        <div class="video-card" data-video="https://www.youtube.com/embed/FQ6TJFIOdnM">
+      <img src="juin.png" alt="Vidéo 4" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">17 juin 2025</h3>
+        <p class="video-desc">Attention ! Spoilers pour Demon Slayer.</p>
+      </div>
+    </div>
+
+        <div class="video-card" data-video="https://www.youtube.com/embed/0R1n7lNEEfM">
+      <img src="poly.png" alt="Vidéo 5" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">Je juge les skin de poly</h3>
+        <p class="video-desc">Brice se lance dans l'ASMR.</p>
+      </div>
+    </div>
+
+        <div class="video-card" data-video="https://www.youtube.com/embed/QnbusIPuehk">
+      <img src="crew.png" alt="Vidéo 6" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">THE CREW MOTORFEST_20250611190758</h3>
+        <p class="video-desc">La première vidéo de Brice !</p>
+      </div>
+    </div>
+
+        <div class="video-card" data-video="https://www.youtube.com/embed/kv6KpVrm7GE">
+      <img src="abo.png" alt="Vidéo 7" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">Bientot les 50 abo</h3>
+        <p class="video-desc">+ 100000000 AURAAAAAAAAAAAAAAAA</p>
+      </div>
+    </div>
+
+        <div class="video-card" data-video="https://www.youtube.com/embed/s3_MJR6pXAc">
+      <img src="vital.png" alt="Vidéo 8" class="thumbnail">
+      <div class="video-info">
+        <h3 class="video-title">Vital</h3>
+        <p class="video-desc">Il a osé !</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Fenêtre modale pour le lecteur -->
+  <div id="video-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <iframe id="video-frame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Sélectionne les éléments
+    const cards = document.querySelectorAll('.video-card');
+    const modal = document.getElementById('video-modal');
+    const frame = document.getElementById('video-frame');
+    const closeBtn = document.querySelector('.close');
+
+    // Clique sur une carte → ouvre la vidéo
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const videoURL = card.getAttribute('data-video');
+        frame.src = videoURL + "?autoplay=1";
+        modal.style.display = 'flex';
+      });
+    });
+
+    // Clique sur la croix → ferme la vidéo
+    closeBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+      frame.src = "";
+    });
+
+    // Clique en dehors → ferme aussi
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+        frame.src = "";
+      }
+    });
+  </script>
+</body>
+
+<!-- MENU FLOTTANT EN HAUT -->
+<header class="top-menu">
+  <div class="menu-left">
+    <span class="menu-title">BriceBenoitboutin</span>
+  </div>
+  <nav class="menu-right">
+    <a href="zfr Brice.html">Accueil</a>
+    <a href="inspirations.html">Inspirations</a>
+    <a href="themes.html">Thèmes</a>
+  </nav>
+</header>
+
+
+</html>

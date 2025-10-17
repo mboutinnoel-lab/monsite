@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriceBenoitboutin - Thèmes</title>
+    <link rel="stylesheet" href="themes.css">
+</head>
+
+<body>
+
+  <canvas id="matrix"></canvas>
+
+    <div class="container">
+        <a href="https://en.wikipedia.org/wiki/The_Crew_Motorfest" target="_blank"><img src="motor.png" class="img" alt="Image 1"></a>
+        <a href="https://en.wikipedia.org/wiki/Internet_meme" target="_blank"><img src="meme.png" class="img img2" alt="Image 2"></a>
+        <a href="https://en.wikipedia.org/wiki/Anime" target="_blank"><img src="tanjiro.png" class="img img3" alt="Image 3"></a>
+        <a href="https://en.wikipedia.org/wiki/Valorant" target="_blank"><img src="valo.png" class="img img4" alt="Image 4"></a>
+        <a href="https://en.wikipedia.org/wiki/Pok%C3%A9mon" target="_blank"><img src="pikachu.png" class="img img5" alt="Image 5"></a>
+        <a href="https://en.wikipedia.org/wiki/Fortnite" target="_blank"><img src="skin.png" class="img img6" alt="Image 6"></a>
+        <a href="https://en.wikipedia.org/wiki/Brawl_Stars" target="_blank"><img src="brawl.png" class="img img8" alt="Image 8"></a>
+    </div>
+
+    <script>
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789あいうえおかきくけこさしすせそ";
+const fontSize = 16;
+const columns = Math.floor(canvas.width / fontSize);
+const drops = Array(columns).fill(1);
+
+function draw() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)"; // légère traînée
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#0F0"; // couleur du texte vert
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0; // réinitialisation aléatoire
+    }
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw, 33); // environ 30 FPS
+
+window.addEventListener("resize", () => {
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+});
+</script>
+
+</body>
+
+<!-- MENU FLOTTANT EN HAUT -->
+<header class="top-menu">
+  <div class="menu-left">
+    <span class="menu-title">BriceBenoitboutin</span>
+  </div>
+  <nav class="menu-right">
+    <a href="zfr Brice.html">Accueil</a>
+    <a href="videos.html">Vidéos</a>
+    <a href="themes.html">Thèmes</a>
+  </nav>
+</header>
+
+</html>

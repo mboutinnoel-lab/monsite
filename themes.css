@@ -1,0 +1,156 @@
+/* Page fullscreen */
+html, body {
+   margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Fira Code', 'Courier New', Courier, monospace; /* style terminal */
+    overflow: hidden; /* empêche le scroll */
+    position: relative;
+    color: #00FF00; /* texte vert style terminal */
+}
+
+/* Container pour les images */
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Style des images */
+.img {
+    position: absolute;
+    width: 300;          /* taille plus petite */
+    height: auto;          /* conserve les proportions naturelles */
+    max-height: 200px;     /* empêche de devenir trop grande verticalement */
+    border-radius: 10px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    object-fit: contain;   /* montre l’image entière sans la couper */
+    background-color: transparent; /* fond transparent si bords non remplis */
+}
+
+.img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Positions “aléatoires” (mais calculées pour rester dans l'écran et sans chevauchement) */
+.img1 { top: 5%; left: 10%; }
+.img2 { top: 20%; left: 60%; }
+.img3 { top: 40%; left: 20%; }
+.img4 { top: 10%; left: 80%; }
+.img5 { top: 60%; left: 40%; }
+.img6 { top: 70%; left: 10%; }
+.img7 { top: 30%; left: 85%; }
+.img8 { top: 50%; left: 60%; }
+
+/* Footer */
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Responsive : réduire les images sur petit écran */
+@media (max-width: 600px) {
+    .img {
+        width: 90px;
+        max-height: 90px;
+    }
+}
+
+/* === MENU FLOTTANT HAUT DE PAGE === */
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: #000;
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  z-index: 2000;
+  box-shadow: 0 2px 8px rgb(0, 255, 0);
+  box-sizing: border-box;
+}
+
+.menu-left .menu-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  white-space: nowrap;
+}
+
+.menu-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  max-width: 60%;
+}
+
+.menu-right a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.menu-right a:hover {
+  color: #00FF00;
+  transform: scale(1.08);
+}
+
+/* Décale le contenu principal */
+body {
+  padding-top: 70px;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* === Version responsive === */
+@media (max-width: 700px) {
+  .top-menu {
+    font-family: 'Fira Code', monospace;
+    flex-direction: column;
+    height: auto;
+    padding: 10px 15px;
+    text-align: center;
+  }
+
+  .menu-left {
+    margin-bottom: 6px;
+  }
+
+  .menu-right {
+    max-width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-right a {
+    font-size: 15px;
+  }
+}
+
+/* === EFFET MATRIX EN ARRIÈRE-PLAN === */
+#matrix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;      /* fond principal */
+  z-index: -1;            /* derrière tout le reste */
+}
